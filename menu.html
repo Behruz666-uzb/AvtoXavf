@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>АвтоХавф — безопасность на дороге</title>
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef6ff',
+              500: '#2563eb',
+              600: '#1e40af'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js для диаграммы -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Небольшая плавность для появления страниц */
+    .page-enter { opacity: 0; transform: translateY(10px); }
+    .page-enter-active { opacity: 1; transform: translateY(0); transition: all .25s ease; }
+    .page-exit { opacity: 1; transform: translateY(0); }
+    .page-exit-active { opacity: 0; transform: translateY(-8px); transition: all .18s ease; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 text-gray-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 backdrop-blur bg-white/70 border-b border-gray-200 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-[90px] h-[90px] flex items-center justify-center rounded-2xl bg-brand-500 text-white text-xl"><img class="rounded-2xl" src="./Assets/photo_2025-09-02_16-15-07.jpg" alt=""></div>
+        <div class="font-bold text-lg"></div>
+      </a>
+      <nav class="hidden sm:flex gap-2 items-center">
+        <a class="navlink px-3 py-2 rounded-xl hover:bg-gray-100" href="#home">Главная</a>
+        <a class="navlink px-3 py-2 rounded-xl hover:bg-gray-100" href="#rules">Правила</a>
+        <a class="navlink px-3 py-2 rounded-xl hover:bg-gray-100" href="#stats">Статистика</a>
+        <a class="navlink px-3 py-2 rounded-xl hover:bg-gray-100" href="#contact">Контакты</a>
+        <a class="navlink px-3 py-2 rounded-xl hover:bg-gray-100" href="quiz.html">Тест</a>
+    
+      </nav>
+
+      <!-- мобильный селект -->
+      <div class="sm:hidden">
+        <select id="mobile-nav" class="rounded-xl bg-white border px-3 py-2">
+          <option value="#home">Главная</option>
+          <option value="#rules">Правила</option>
+          <option value="#stats">Статистика</option>
+          <option value="#contact">Контакты</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main container -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Home -->
+    <section id="home" class="page">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="text-3xl md:text-5xl font-extrabold">Безопасность на дороге — <span class="text-brand-600">в твоих руках</span></h1>
+          <p class="mt-4 text-gray-600">Короткие советы, чек-листы и статистика, чтобы ездить безопаснее. Пройди мини-тест и узнай, насколько ты внимателен за рулём.</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#rules" class="px-5 py-3 rounded-2xl bg-brand-500 text-white font-medium">Правила</a>
+            <a href="#stats" class="px-5 py-3 rounded-2xl bg-white border">Статистика</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-brand-500 to-indigo-600 text-white p-8">
+            <div class="text-6xl">🚦</div>
+            <div class="mt-4 text-xl font-semibold">Снижай риск — соблюдай ПДД</div>
+            <div class="mt-2 text-sm opacity-90">Ремень, дистанция, внимательность — три простых шага к безопасности.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрые советы -->
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="rounded-2xl bg-white p-5 shadow">
+          <div class="text-2xl">🪖</div>
+          <h3 class="font-semibold mt-3">Всегда пристёгивай ремень</h3>
+          <p class="text-sm mt-2 text-gray-600">Пристёгнутый ремень снижает риск тяжёлых травм до 60%.</p>
+        </article>
+
+        <article class="rounded-2xl bg-white p-5 shadow">
+          <div class="text-2xl">📵</div>
+          <h3 class="font-semibold mt-3">Телефон — в сторону</h3>
+          <p class="text-sm mt-2 text-gray-600">Две секунды на экран — десятки метров пути «вслепую».</p>
+        </article>
+
+        <article class="rounded-2xl bg-white p-5 shadow">
+          <div class="text-2xl">⚡</div>
+          <h3 class="font-semibold mt-3">Соблюдай скорость</h3>
+          <p class="text-sm mt-2 text-gray-600">Каждые +10 км/ч увеличивают тормозной путь значительно.</p>
+        </article>
+
+        <article class="rounded-2xl bg-white p-5 shadow">
+          <div class="text-2xl">🚗</div>
+          <h3 class="font-semibold mt-3">Дистанция 2–3 сек</h3>
+          <p class="text-sm mt-2 text-gray-600">В дождь держи 3 секунды.</p>
+        </article>
+
+        <article class="rounded-2xl bg-white p-5 shadow">
+          <div class="text-2xl">🌧️</div>
+          <h3 class="font-semibold mt-3">Плохая погода — снижай</h3>
+          <p class="text-sm mt-2 text-gray-600">Жёсткие манёвры в дождь и лёд — плохая идея.</p>
+        </article>
+
+        <article class="rounded-2xl bg-white p-5 shadow">
+          <div class="text-2xl">😴</div>
+          <h3 class="font-semibold mt-3">Не едь уставшим</h3>
+          <p class="text-sm mt-2 text-gray-600">15–20 минутный сон — лучше, чем риск.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section id="rules" class="hidden page mt-8">
+      <h2 class="text-2xl font-extrabold">Правила безопасности</h2>
+      <p class="mt-2 text-gray-600">Чёткий чек-лист перед поездкой и во время движения.</p>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white p-6 shadow">
+          <h3 class="font-semibold">Перед поездкой</h3>
+          <ul class="mt-3 list-disc ml-5 text-gray-600 space-y-1">
+            <li>Проверь свет, тормоза, давление в шинах</li>
+            <li>Настрой кресло и зеркала, пристегни ремень</li>
+            <li>Телефон — на режим «Не беспокоить»</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white p-6 shadow">
+          <h3 class="font-semibold">В пути</h3>
+          <ul class="mt-3 list-disc ml-5 text-gray-600 space-y-1">
+            <li>Держи дистанцию 2–3 секунды</li>
+            <li>Сигнализируй повороты заранее</li>
+            <li>Следи за пешеходами и велосипедистами</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white p-6 shadow">
+          <h3 class="font-semibold">Особые условия</h3>
+          <ul class="mt-3 list-disc ml-5 text-gray-600 space-y-1">
+            <li>В дождь — снижай скорость и включай ближний свет</li>
+            <li>Ночью — не ослепляй других, держи чистое стекло</li>
+            <li>На льду — мягкие манёвры, без резких торможений</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white p-6 shadow">
+          <h3 class="font-semibold">Запрещено</h3>
+          <ul class="mt-3 list-disc ml-5 text-gray-600 space-y-1">
+            <li>Вождение в опьянении</li>
+            <li>SMS/соцсети за рулём</li>
+            <li>Опасные обгоны и езда по встречной полосе</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Мини-тест -->
+      <div class="mt-8 rounded-2xl bg-white p-6 shadow">
+        <div id="quiz">
+          <div id="quiz-step" class="text-xl font-semibold">Тест ПДД</div>
+          <div id="quiz-body" class="mt-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="hidden page mt-8">
+      <h2 class="text-2xl font-extrabold">Причины ДТП</h2>
+      <p class="mt-2 text-gray-600">Условная инфографика — для примера.</p>
+
+      <div class="mt-6 grid lg:grid-cols-2 gap-6 items-center">
+        <div class="rounded-2xl bg-white p-6 shadow">
+          <canvas id="pieChart" width="400" height="400"></canvas>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-white p-6 shadow">
+            <h3 class="font-semibold">Разбор (условно)</h3>
+            <ul class="mt-3 text-gray-600 space-y-2">
+              <li class="flex justify-between"><span>Скорость</span><span class="font-medium">38%</span></li>
+              <li class="flex justify-between"><span>Телефон</span><span class="font-medium">24%</span></li>
+              <li class="flex justify-between"><span>Опьянение</span><span class="font-medium">18%</span></li>
+              <li class="flex justify-between"><span>Нарушение полосы</span><span class="font-medium">12%</span></li>
+              <li class="flex justify-between"><span>Другое</span><span class="font-medium">8%</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white p-4 shadow">
+            <div class="text-sm text-gray-600">Полезные номера</div>
+            <div class="mt-2 grid sm:grid-cols-2 gap-2">
+              <div class="rounded-lg bg-gray-100 p-3">🚑 Скорая: <strong>103</strong></div>
+              <div class="rounded-lg bg-gray-100 p-3">🚓 Полиция: <strong>102</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="hidden page mt-8">
+      <h2 class="text-2xl font-extrabold">Контакты и помощь</h2>
+      <p class="mt-2 text-gray-600">Сообщи о проблемном участке или предложи идею.</p>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <form id="contactForm" class="rounded-2xl bg-white p-6 shadow space-y-4">
+          <div>
+            <label class="text-sm text-gray-600">Имя</label>
+            <input required class="w-full mt-1 px-4 py-3 rounded-xl border" placeholder="Ваше имя" />
+          </div>
+          <div>
+            <label class="text-sm text-gray-600">Email</label>
+            <input type="email" required class="w-full mt-1 px-4 py-3 rounded-xl border" placeholder="you@example.com" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="text-sm text-gray-600">Сообщение</label>
+            <textarea required rows="5" class="w-full mt-1 px-4 py-3 rounded-xl border" placeholder="Опишите проблему или идею"></textarea>
+          </div>
+          <div>
+            <button class="px-6 py-3 rounded-2xl bg-brand-500 text-white font-medium">Отправить</button>
+          </div>
+        </form>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-white p-6 shadow">
+            <h3 class="font-semibold">Экстренные номера</h3>
+            <div class="mt-2 text-gray-600 space-y-1">
+              <div>🚑 Скорая — 103</div>
+              <div>🚒 Пожарная — 101</div>
+              <div>🚓 Полиция — 102</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white p-6 shadow">
+            <h3 class="font-semibold">Мы в соцсетях</h3>
+            <div class="mt-2 text-gray-600">Telegram: @autohavf<br>Instagram: @autohavf</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 mt-12 bg-white/60">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-gray-600 flex items-center justify-between">
+      <div>© <span id="year"></span> АвтоХавф</div>
+      <div class="flex gap-4">
+        <a href="#rules" class="hover:underline">Памятка</a>
+        <a href="#contact" class="hover:underline">Сообщить</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS: навигация, тест, диаграмма -->
+  <script>
+    // год в футере
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // мобильный селект
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileNav.addEventListener('change', e => {
+      location.hash = e.target.value;
+    });
+
+    // хеш-навигация
+    const pages = document.querySelectorAll('.page');
+    function showPage(hash) {
+      const target = hash ? hash.slice(1) : 'home';
+      pages.forEach(sec => {
+        if (sec.id === target) {
+          sec.classList.remove('hidden');
+          sec.classList.add('page-enter');
+          requestAnimationFrame(() => {
+            sec.classList.add('page-enter-active');
+            sec.classList.remove('page-enter');
+          });
+          // scroll to top of main container
+          window.scrollTo({top: 0, behavior: 'smooth'});
+        } else {
+          if (!sec.classList.contains('hidden')) {
+            sec.classList.add('page-exit-active');
+            setTimeout(() => {
+              sec.classList.add('hidden');
+              sec.classList.remove('page-exit-active');
+            }, 180);
+          } else {
+            sec.classList.add('hidden');
+          }
+        }
+      });
+    }
+    // initial
+    showPage(location.hash || '#home');
+    window.addEventListener('hashchange', () => showPage(location.hash));
+
+    // Quiz (мини-викторина)
+    const quizQuestions = [
+      {
+        q: "Какой минимальный безопасный интервал до впереди идущего авто в сухую погоду?",
+        opts: ["1 секунда", "2 секунды", "5 секунд"],
+        right: 1
+      },
+      {
+        q: "Можно ли читать сообщения за рулём?",
+        opts: ["Да, если быстро", "Нет, категорически нельзя", "Только если дорога пуста"],
+        right: 1
+      },
+      {
+        q: "Что делать при начале дождя?",
+        opts: ["Увеличить скорость", "Снизить скорость и дистанцию", "Включить дальний свет"],
+        right: 1
+      }
+    ];
+    let quizStep = 0, quizScore = 0;
+    const quizBody = document.getElementById('quiz-body');
+
+    function renderQuiz() {
+      if (!quizBody) return;
+      if (quizStep >= quizQuestions.length) {
+        quizBody.innerHTML = '<div class="text-lg font-semibold">Результат теста</div><div class="mt-2">Верных ответов: <strong>' + quizScore + '/' + quizQuestions.length + '</strong></div><button id="retry" class="mt-4 px-4 py-2 rounded-xl bg-gray-800 text-white">Пройти ещё раз</button>';
+        document.getElementById('retry').addEventListener('click', () => { quizStep = 0; quizScore = 0; renderQuiz(); });
+        return;
+      }
+      const cur = quizQuestions[quizStep];
+      let html = '<div class="text-lg font-semibold">' + cur.q + '</div><div class="mt-3 grid sm:grid-cols-3 gap-3">';
+      cur.opts.forEach((o,i)=> {
+        html += '<button data-i="'+i+'" class="opt px-4 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-left">' + o + '</button>';
+      });
+      html += '</div>';
+      quizBody.innerHTML = html;
+      quizBody.querySelectorAll('.opt').forEach(btn=>{
+        btn.addEventListener('click', () => {
+          const i = +btn.dataset.i;
+          if (i === cur.right) quizScore++;
+          quizStep++;
+          setTimeout(renderQuiz, 250);
+        });
+      });
+    }
+    renderQuiz();
+
+    // Contact form (локально только подтверждение)
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        contactForm.innerHTML = '<div class="text-green-600 font-semibold">✔ Сообщение отправлено! Мы свяжемся с вами.</div>';
+      });
+    }
+
+    // Chart.js pie
+    const ctx = document.getElementById('pieChart');
+    if (ctx) {
+      new Chart(ctx, {
+        type: 'pie',
+        data: {
+          labels: ['Скорость','Телефон','Опьянение','Нарушение полосы','Другое'],
+          datasets: [{
+            data: [38,24,18,12,8],
+            backgroundColor: ['#1f77b4','#ff7f0e','#2ca02c','#d62728','#9467bd']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

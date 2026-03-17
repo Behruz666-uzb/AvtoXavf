@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сообщество — Безопасные дороги</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- Навигация -->
+  <header class="bg-gray-100 text-black shadow-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-xl font-bold">🚦 Безопасные дороги</h1>
+      <nav class="space-x-4 font-medium">
+        <a href="index.html" class="hover:underline">Главная</a>
+        <a href="rules.html" class="hover:underline">Правила</a>
+        <a href="quiz.html" class="hover:underline">Тесты</a>
+        <a href="stats.html" class="hover:underline">Статистика</a>
+        <a href="stories.html" class="hover:underline">Истории</a>
+        <a href="community.html" class="hover:underline">Сообщество</a>
+        <a href="contact.html" class="hover:underline">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Заголовок -->
+  <section class="bg-white text-black py-12">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold">Сообщество</h2>
+      <p class="mt-4 text-lg">Делись своим опытом и помогай другим быть внимательнее на дороге.</p>
+    </div>
+  </section>
+
+  <!-- Форма -->
+  <section class="max-w-4xl mx-auto py-12 px-6">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <h3 class="text-xl font-semibold">Оставь сообщение</h3>
+      <form id="messageForm" class="mt-4 space-y-4">
+        <input type="text" id="username" placeholder="Ваше имя" required
+               class="w-full border border-gray-300 rounded-xl px-4 py-2 focus:ring-2 focus:ring-yellow-400 outline-none">
+        <textarea id="message" placeholder="Ваше сообщение" rows="4" required
+                  class="w-full border border-gray-300 rounded-xl px-4 py-2 focus:ring-2 focus:ring-yellow-400 outline-none"></textarea>
+        <button type="submit" class="px-6 py-3 bg-yellow-500 text-black font-semibold rounded-xl hover:bg-yellow-600">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Сообщения -->
+  <section class="max-w-4xl mx-auto py-6 px-6">
+    <h3 class="text-2xl font-bold mb-6">Сообщения участников</h3>
+    <div id="messages" class="space-y-4">
+      <!-- Сообщения будут добавляться сюда -->
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="bg-gray-900 text-gray-300 text-center p-6 mt-12">
+    <p>© 2025 Безопасные дороги. Все права защищены.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('messageForm');
+    const messagesDiv = document.getElementById('messages');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (username && message) {
+        const msgBlock = document.createElement('div');
+        msgBlock.className = "bg-white p-4 rounded-xl shadow-md";
+
+        msgBlock.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-yellow-600">${username}</span>
+            <span class="text-sm text-gray-500">${new Date().toLocaleString()}</span>
+          </div>
+          <p class="mt-2 text-gray-700">${message}</p>
+        `;
+
+        messagesDiv.prepend(msgBlock);
+
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

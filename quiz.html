@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест по безопасности — Безопасные дороги</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .option-btn {
+      transition: all 0.3s ease;
+    }
+    .correct {
+      background-color: #22c55e !important; /* зеленый */
+      color: white !important;
+    }
+    .wrong {
+      background-color: #ef4444 !important; /* красный */
+      color: white !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 backdrop-blur bg-white/70 border-b border-gray-200 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-[90px] h-[90px] flex items-center justify-center rounded-2xl bg-brand-500 text-white text-xl">
+          <img class="rounded-2xl" src="./Assets/photo_2025-09-02_16-15-07.jpg" alt="">
+        </div>
+        <div class="font-bold text-lg">Безопасные дороги</div>
+      </a>
+      <nav class="hidden sm:flex gap-2 items-center">
+        <a class="navlink px-3 py-2 rounded-xl hover:bg-gray-100" href="./menu.html">Главная</a>
+       
+      
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- Викторина -->
+  <section class="max-w-3xl mx-auto py-12 px-6">
+    <div id="quiz-body" class="bg-white p-8 rounded-2xl shadow-lg text-center">
+      <!-- Контент викторины будет подгружаться через JS -->
+    </div>
+  </section>
+
+  <script>
+    // Вопросы
+    const quizQuestions = [
+      {
+        q: "Какой минимальный безопасный интервал до впереди идущего авто в сухую погоду?",
+        opts: ["1 секунда", "2 секунды", "5 секунд"],
+        right: 1
+      },
+      {
+        q: "Можно ли читать сообщения за рулём?",
+        opts: ["Да, если быстро", "Нет, категорически нельзя", "Только если дорога пуста"],
+        right: 1
+      },
+      {
+        q: "Что делать при начале дождя?",
+        opts: ["Увеличить скорость", "Снизить скорость и дистанцию", "Включить дальний свет"],
+        right: 1
+      },
+      {
+        q: "Что означает мигающий жёлтый сигнал светофора?",
+        opts: ["Движение запрещено", "Внимание, перекресток", "Можно ехать без ограничений"],
+        right: 1
+      },
+      {
+        q: "Кто имеет преимущество на пешеходном переходе?",
+        opts: ["Автомобиль", "Пешеход", "Оба должны уступить"],
+        right: 1
+      }
+    ];
+
+    let quizStep = 0, quizScore = 0;
+    const quizBody = document.getElementById('quiz-body');
+
+    function renderQuiz() {
+      if (!quizBody) return;
+
+      if (quizStep >= quizQuestions.length) {
+        quizBody.innerHTML = `
+          <div class="text-2xl font-bold">Результат теста</div>
+          <div class="mt-4 text-lg">Верных ответов: 
+            <strong>${quizScore}/${quizQuestions.length}</strong>
+          </div>
+          <button onclick="restartQuiz()" class="mt-6 px-6 py-3 rounded-xl bg-yellow-500 text-black font-bold hover:bg-yellow-600">
+            🔄 Пройти ещё раз
+          </button>
+        `;
+        return;
+      }
+
+      const q = quizQuestions[quizStep];
+      quizBody.innerHTML = `
+        <div class="text-xl font-semibold mb-6">${q.q}</div>
+        <div class="space-y-4">
+          ${q.opts.map((opt, i) => `
+            <button class="option-btn w-full px-4 py-3 rounded-xl border bg-gray-100 hover:bg-gray-200" onclick="checkAnswer(${i})">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+    function checkAnswer(i) {
+      const q = quizQuestions[quizStep];
+      const buttons = document.querySelectorAll('.option-btn');
+      
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.right) {
+          btn.classList.add('correct');
+          btn.innerHTML = "✅ " + btn.innerHTML;
+        }
+        if (idx === i && i !== q.right) {
+          btn.classList.add('wrong');
+          btn.innerHTML = "❌ " + btn.innerHTML;
+        }
+      });
+
+      if (i === q.right) quizScore++;
+
+      setTimeout(() => {
+        quizStep++;
+        renderQuiz();
+      }, 1500);
+    }
+
+    function restartQuiz() {
+      quizStep = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    // Первичная отрисовка
+    renderQuiz();
+  </script>
+
+</body>
+</html>
